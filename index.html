@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <!-- maximum-scale: 두 손가락 확대는 집 화면이 직접 처리한다. 화면째 커지면 버튼이 밖으로 나간다. -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
+    <title>Ondol</title>
+    <meta name="description" content="친구, 가족, 연인과 방 하나를 같이 꾸며요" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#FFF6E5" />
+    <meta property="og:title" content="Ondol, 우리가 같이 사는 집" />
+    <meta property="og:description" content="친구, 가족, 연인과 방 하나를 같이 꾸며요" />
+    <meta property="og:image" content="https://leondevazel.github.io/ondol/icon-512.png" />
+    <link rel="manifest" href="https://leondevazel.github.io/ondol/manifest.json" />
+    <link rel="apple-touch-icon" href="https://leondevazel.github.io/ondol/icon-180.png" />
+    <meta name="apple-mobile-web-app-title" content="Ondol" />
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        background: #fff6e5;
+        overflow: hidden;
+        overscroll-behavior: none;
+        /* 가구를 길게 누를 때 글자 선택이나 복사 메뉴가 뜨지 않게 한다. */
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      input,
+      textarea {
+        -webkit-user-select: text;
+        user-select: text;
+      }
+      canvas {
+        touch-action: none;
+      }
+      #root {
+        display: flex;
+        height: 100%;
+      }
+      /* 앱을 다 받을 때까지 보여 주는 첫 그림. App.tsx가 글꼴까지 받으면 감춘다. */
+      #splash {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        background: #fff6e5;
+        color: #8c7563;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        text-align: center;
+      }
+      #splash[hidden] {
+        display: none;
+      }
+      #splash img {
+        width: 132px;
+        border-radius: 30px;
+        animation: hop 1.1s cubic-bezier(0.3, 0, 0.4, 1) infinite alternate;
+      }
+      @keyframes hop {
+        from {
+          transform: translateY(5px) scale(1.03, 0.97);
+        }
+        to {
+          transform: translateY(-7px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #splash img {
+          animation: none;
+        }
+      }
+    </style>
+  <link rel="icon" href="/ondol/favicon.ico"/></head>
+  <body>
+    <div id="root"></div>
+    <div id="splash">
+      <img src="https://leondevazel.github.io/ondol/icon-192.png" alt="" />
+      <div id="splash-text">우리 집을 짓고 있어요</div>
+    </div>
+    <noscript>자바스크립트를 켜야 우리 집에 들어갈 수 있어요.</noscript>
+    <script>
+      // 아이폰 사파리는 확대 금지를 무시해서 두 손가락 확대를 직접 막는다.
+      document.addEventListener('gesturestart', (e) => e.preventDefault());
+      const text = document.getElementById('splash-text');
+      const slow = setTimeout(
+        () => (text.textContent = '처음에는 조금 걸려요. 거의 다 왔어요'),
+        7000,
+      );
+      // 받다가 끊기거나 쓰는 중에 앱이 멈춰 버리면, 빈 화면으로 두지 않고 알려 준다.
+      const failed = () =>
+        setTimeout(() => {
+          if (document.getElementById('root').firstElementChild) return;
+          clearTimeout(slow);
+          text.innerHTML = '집을 다 짓지 못했어요.<br />인터넷을 확인하고 다시 열어 주세요';
+          document.getElementById('splash').hidden = false;
+        }, 500);
+      addEventListener('unhandledrejection', failed);
+      addEventListener('error', failed, true);
+    </script>
+  <script src="/ondol/_expo/static/js/web/index-2d5081937a95d0197a06a9406dfde82f.js" defer></script>
+</body>
+</html>
