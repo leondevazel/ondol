@@ -11,12 +11,35 @@
     <meta name="description" content="친구, 가족, 연인과 방 하나를 같이 꾸며요" />
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#FFF6E5" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://leondevazel.github.io/ondol/" />
     <meta property="og:title" content="Ondol, 우리가 같이 사는 집" />
     <meta property="og:description" content="친구, 가족, 연인과 방 하나를 같이 꾸며요" />
-    <meta property="og:image" content="https://leondevazel.github.io/ondol/icon-512.png" />
+    <meta property="og:image" content="https://leondevazel.github.io/ondol/share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="manifest" href="https://leondevazel.github.io/ondol/manifest.json" />
     <link rel="apple-touch-icon" href="https://leondevazel.github.io/ondol/icon-180.png" />
     <meta name="apple-mobile-web-app-title" content="Ondol" />
+    <script>
+      const agent = navigator.userAgent;
+      // 카카오톡 안에서 열렸으면 바깥 브라우저로 넘긴다. 안드로이드에 설치해 두었으면 바로 앱으로 열린다.
+      // 되돌아왔을 때 또 넘기지 않게 한 번만 한다. 넘기는 순간 받던 것이 끊겨서, 안 넘어갔으면 화면을 다시 연다.
+      if (/KAKAOTALK/i.test(agent) && !sessionStorage.getItem('outside')) {
+        sessionStorage.setItem('outside', '1');
+        location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
+        setTimeout(() => location.reload(), 1500);
+      }
+      // 아이폰은 시작 주소를 적지 않은 설명서를 줘야, 홈 화면 아이콘이 초대 코드가 붙은 지금 주소를 기억한다.
+      if (/iPhone|iPad|iPod/.test(agent))
+        document.querySelector('link[rel="manifest"]').href = 'https://leondevazel.github.io/ondol/manifest-iphone.json';
+      // 크롬의 설치 창은 앱의 버튼을 눌렀을 때 띄운다 (src/lib/install.ts).
+      addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        window.installEvent = e;
+      });
+    </script>
     <style>
       html,
       body {
@@ -49,11 +72,8 @@
         inset: 0;
         display: flex;
         flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 18px;
         background: #fff6e5;
-        color: #8c7563;
+        color: #7a6452;
         font:
           16px/1.5 system-ui,
           sans-serif;
@@ -62,17 +82,24 @@
       #splash[hidden] {
         display: none;
       }
-      #splash img {
-        width: 132px;
-        border-radius: 30px;
-        animation: hop 1.1s cubic-bezier(0.3, 0, 0.4, 1) infinite alternate;
+      /* 크기와 자리는 src/features/rooms/Welcome.tsx와 같게. 첫 화면으로 바뀔 때 그림이 움직이지 않는다. */
+      #splash-art {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 46%;
       }
-      @keyframes hop {
-        from {
-          transform: translateY(5px) scale(1.03, 0.97);
-        }
+      #splash img {
+        width: min(56vw, 230px);
+        animation: breathe 1.9s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+      }
+      #splash-text {
+        margin: auto;
+        padding: 16px;
+      }
+      @keyframes breathe {
         to {
-          transform: translateY(-7px);
+          transform: scale(1.04);
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -85,7 +112,7 @@
   <body>
     <div id="root"></div>
     <div id="splash">
-      <img src="https://leondevazel.github.io/ondol/icon-192.png" alt="" />
+      <div id="splash-art"><img src="https://leondevazel.github.io/ondol/logo.png" alt="" /></div>
       <div id="splash-text">우리 집을 짓고 있어요</div>
     </div>
     <noscript>자바스크립트를 켜야 우리 집에 들어갈 수 있어요.</noscript>
@@ -108,6 +135,6 @@
       addEventListener('unhandledrejection', failed);
       addEventListener('error', failed, true);
     </script>
-  <script src="/ondol/_expo/static/js/web/index-b78186817400f3349c0b71bd2307ac70.js" defer></script>
+  <script src="/ondol/_expo/static/js/web/index-6ac92a31a10e5e0af0a98dd6dbb7271d.js" defer></script>
 </body>
 </html>
