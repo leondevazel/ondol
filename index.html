@@ -11,6 +11,8 @@
     <meta name="description" content="친구, 가족, 연인과 방 하나를 같이 꾸며요" />
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#FFF6E5" />
+    <!-- 폰이 다크 모드여도 색을 바꿔 칠하지 말라는 표시 (src/lib/steadyColor.tsx) -->
+    <meta name="color-scheme" content="only light" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://leondevazel.github.io/ondol/" />
     <meta property="og:title" content="Ondol, 우리가 같이 사는 집" />
@@ -41,6 +43,9 @@
       });
     </script>
     <style>
+      :root {
+        color-scheme: only light;
+      }
       html,
       body {
         height: 100%;
@@ -135,6 +140,6 @@
       addEventListener('unhandledrejection', failed);
       addEventListener('error', failed, true);
     </script>
-  <script src="/ondol/_expo/static/js/web/index-9c1d21d57b261918955dc8ca4ad474c7.js" defer></script>
+  <script src="/ondol/_expo/static/js/web/index-1ee582aa8afe2671914ffd0a23ed8b97.js" defer></script>
 </body>
 </html>
