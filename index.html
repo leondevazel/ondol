@@ -53,6 +53,8 @@
         background: #fff6e5;
         overflow: hidden;
         overscroll-behavior: none;
+        /* 우리말은 띄어 쓴 데서 줄을 바꿔야 읽기 쉽다. */
+        word-break: keep-all;
         /* 가구를 길게 누를 때 글자 선택이나 복사 메뉴가 뜨지 않게 한다. */
         -webkit-user-select: none;
         user-select: none;
@@ -140,6 +142,6 @@
       addEventListener('unhandledrejection', failed);
       addEventListener('error', failed, true);
     </script>
-  <script src="/ondol/_expo/static/js/web/index-1ee582aa8afe2671914ffd0a23ed8b97.js" defer></script>
+  <script src="/ondol/_expo/static/js/web/index-ac17e8bac6fe4772ad77c6616baa5fc2.js" defer></script>
 </body>
 </html>
